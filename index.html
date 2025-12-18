@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="./img/ChatGPT Image Dec 16, 2025, 12_35_43 AM.png" type="image/x-icon">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="top-bar shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">
+        <i class="fa fa-cubes me-2"></i> Product Manager
+      </h4>
+      <button onclick="toggleDark()" class="btn btn-sm">
+        <i id="themeIcon" class="fa fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+  <section class="container my-5">
+    <div class="row g-4">
+      <div class="col-12 col-lg-5">
+        <div class="form-card shadow-sm">
+          <h5 class="mb-4">Add / Update Product</h5>
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-12">
+              <label class="form-label">Product Name</label>
+              <input onblur="validationName()" id="productNameInput" type="text" class="form-control">
+            </div>
+            <div class="col-md-6 col-lg-12">
+              <label class="form-label">Product Price</label>
+              <input onblur="validationPrice()" id="productPriceInput" type="number" class="form-control">
+            </div>
+            <div class="col-md-6 col-lg-12">
+              <label class="form-label">Category</label>
+              <input onblur="validationCategory()" id="productCategoryInput" type="text" class="form-control">
+            </div>
+            <div class="col-md-6 col-lg-12">
+              <label class="form-label">Image</label>
+              <input id="productImageInput" type="file" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <input onblur="validationDescription()" id="productDescInput" type="text" class="form-control">
+            </div>
+            <div class="col-12 d-flex justify-content-between align-items-center myForm">
+              <p class="text-muted empty-text me-4 mb-0">
+                Start by adding your new product
+              </p>
+              <div class="d-flex gap-2">
+                <button id="addBtnInput" onclick="addProduct()" class="btn btn-main" style="width:150px;">
+                  <i class="fa fa-plus"></i> Add
+                </button>
+                <button id="updateBtnInput" onclick="updateProduct()" class="btn btn-warning d-none"
+                  style="width:150px;">
+                  <i class="fa fa-pen"></i> Update
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-7">
+        <div class="mb-4">
+          <div class="position-relative">
+            <i class="fa fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+            <input id="productSearchInput" oninput="searchProduct()" type="text" class="form-control search-input ps-5"
+              placeholder="Search product...">
+          </div>
+        </div>
+        <div class="products-wrapper">
+          <div class="row g-4" id="inner"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="toast" class="toast-msg"></div>
+  <script src="js/index.js"></script>
+</body>
+
+</html>
